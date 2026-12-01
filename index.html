@@ -10,9 +10,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* ============================================
-   DESIGN SYSTEM MODERNIZADO
-   ============================================ */
 :root{
   --bg:#06070d;
   --bg-2:#0a0c14;
@@ -30,6 +27,7 @@
   --pink:#fb7185;
   --grad:linear-gradient(135deg,#5eead4 0%,#7dd3fc 45%,#a78bfa 100%);
   --grad-glow:linear-gradient(135deg,rgba(94,234,212,.25),rgba(167,139,250,.25));
+  --grad-avatar:linear-gradient(135deg,#a78bfa 0%,#7c3aed 100%);
   --shadow-card:0 20px 60px -20px rgba(0,0,0,.8);
   --shadow-btn:0 8px 24px -10px rgba(125,211,252,.5);
   --ease:cubic-bezier(.22,1,.36,1);
@@ -40,10 +38,8 @@
   --radius:20px;
   --radius-sm:14px;
 }
-
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 ::selection{background:rgba(167,139,250,.4);color:#fff}
-
 body{
   font-family:'Inter',system-ui,-apple-system,sans-serif;
   background:
@@ -57,18 +53,14 @@ body{
   overflow-x:hidden;
   line-height:1.5;
 }
-
 h1,h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-.03em;line-height:1.2}
-
 ::-webkit-scrollbar{width:8px;height:8px}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:99px}
 ::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.22)}
-
 .hidden{display:none!important}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
 a{text-decoration:none;color:inherit}
-
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
@@ -76,12 +68,7 @@ a{text-decoration:none;color:inherit}
 @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
 @keyframes eq{0%,100%{height:4px}50%{height:14px}}
 
-/* ============================================
-   APP LAYOUT
-   ============================================ */
 .app{display:flex;min-height:100vh}
-
-/* Sidebar — glass */
 .sidebar{
   width:var(--side-w);flex-shrink:0;position:sticky;top:0;height:100vh;
   padding:24px 16px calc(var(--player-h) + 20px);
@@ -92,7 +79,6 @@ a{text-decoration:none;color:inherit}
   -webkit-backdrop-filter:blur(24px) saturate(1.4);
   z-index:30;overflow-y:auto;
 }
-
 .brand{display:flex;align-items:center;gap:12px;padding:4px 8px 28px}
 .brand-icon{
   width:44px;height:44px;border-radius:14px;background:var(--grad);
@@ -108,12 +94,10 @@ a{text-decoration:none;color:inherit}
   line-height:1.1;
 }
 .brand-tag{font-size:10px;color:var(--text-3);text-transform:uppercase;letter-spacing:.15em;font-weight:600;margin-top:2px}
-
 .nav-label{
   font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
   color:var(--text-3);padding:16px 10px 8px;
 }
-
 .nav-btn{
   display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;
   border-radius:12px;color:var(--text-2);font-size:13.5px;font-weight:500;
@@ -128,7 +112,6 @@ a{text-decoration:none;color:inherit}
   width:3px;height:22px;border-radius:0 4px 4px 0;background:var(--grad);
   box-shadow:0 0 12px rgba(94,234,212,.5);
 }
-
 .side-foot{
   margin-top:auto;padding:12px;border-radius:14px;
   background:var(--surface);border:1px solid var(--border);
@@ -137,17 +120,16 @@ a{text-decoration:none;color:inherit}
 }
 .side-foot:hover{border-color:var(--border-2);background:var(--surface-2)}
 .avatar{
-  width:36px;height:36px;border-radius:50%;background:var(--grad);color:#06070d;
+  width:36px;height:36px;border-radius:50%;
+  background:var(--grad-avatar);color:#fff;
   display:grid;place-items:center;font-weight:700;font-size:14px;flex-shrink:0;
   font-family:'Space Grotesk',sans-serif;
+  box-shadow:0 6px 18px -8px rgba(124,58,237,.7);
 }
 .side-foot-name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .side-foot-email{font-size:11px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
 
-/* Main area */
 .main{flex:1;min-width:0;display:flex;flex-direction:column}
-
-/* Topbar — glass sticky */
 .topbar{
   position:sticky;top:0;z-index:25;height:64px;
   display:flex;align-items:center;justify-content:space-between;gap:16px;
@@ -162,8 +144,34 @@ a{text-decoration:none;color:inherit}
 .topbar-logo svg{height:30px;width:auto;display:block}
 .topbar-title span{font-size:11.5px;color:var(--text-3);font-weight:500}
 
-.topbar-actions{display:flex;align-items:center;gap:8px}
+.topbar-brand-row{display:flex;align-items:center;gap:12px;min-width:0;flex-wrap:nowrap}
+.topbar-user{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:3px 12px 3px 3px;
+  border-radius:99px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  flex-shrink:1;min-width:0;
+  transition:all .2s var(--ease);
+}
+.topbar-user:hover{border-color:var(--border-2);background:var(--surface-2)}
+.topbar-user-avatar{
+  width:22px;height:22px;border-radius:50%;
+  background:var(--grad-avatar);color:#fff;
+  display:grid;place-items:center;
+  font-weight:700;font-size:10.5px;
+  font-family:'Space Grotesk',sans-serif;
+  flex-shrink:0;
+  box-shadow:0 4px 12px -6px rgba(124,58,237,.7);
+}
+.topbar-user-name{
+  font-size:12px;font-weight:600;
+  color:var(--text);
+  max-width:160px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
 
+.topbar-actions{display:flex;align-items:center;gap:8px}
 .theme-toggle{
   width:38px;height:38px;border-radius:11px;
   border:1px solid var(--border);background:var(--surface);
@@ -175,17 +183,9 @@ a{text-decoration:none;color:inherit}
 .theme-toggle .icon-sun{display:none}
 html[data-theme="light"] .theme-toggle .icon-moon{display:none}
 html[data-theme="light"] .theme-toggle .icon-sun{display:block}
-
-/* Mobile nav chips */
 .mobile-nav{display:none}
-
 main{padding:32px;width:100%;max-width:1120px;margin:0 auto;animation:fadeUp .4s var(--ease)}
 
-/* ============================================
-   COMPONENTS
-   ============================================ */
-
-/* Cards — glass */
 .card{
   background:var(--surface);
   border:1px solid var(--border);
@@ -205,7 +205,6 @@ main{padding:32px;width:100%;max-width:1120px;margin:0 auto;animation:fadeUp .4s
 .card-head h2{font-size:19px;font-weight:700}
 .card-head p{font-size:13px;color:var(--text-2);margin-top:3px}
 
-/* Buttons */
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   padding:11px 18px;border-radius:12px;border:1px solid var(--border-2);
@@ -225,7 +224,6 @@ main{padding:32px;width:100%;max-width:1120px;margin:0 auto;animation:fadeUp .4s
 .btn-ghost{background:transparent;border-color:var(--border);color:var(--text-2)}
 .btn-ghost:hover{color:var(--text);background:var(--surface-2);border-color:var(--border-2)}
 .btn-sm{padding:7px 13px;font-size:12px;border-radius:10px}
-.btn-block{width:100%}
 
 .icon-btn{
   width:34px;height:34px;border-radius:10px;background:transparent;
@@ -238,7 +236,6 @@ main{padding:32px;width:100%;max-width:1120px;margin:0 auto;animation:fadeUp .4s
 .icon-btn.fav-on svg{fill:var(--pink)}
 .icon-btn.danger:hover{background:rgba(248,113,113,.15);color:#f87171}
 
-/* Inputs */
 .input{
   width:100%;padding:12px 16px;border-radius:12px;background:rgba(0,0,0,.25);
   border:1px solid var(--border);color:var(--text);font-family:inherit;font-size:13.5px;
@@ -251,13 +248,11 @@ select.input{cursor:pointer;appearance:none;padding-right:36px;
   background-repeat:no-repeat;background-position:right 12px center;background-size:15px;
 }
 select.input option{background:#141722;color:var(--text)}
-
 .row{display:flex;gap:12px;flex-wrap:wrap}
 .row .input{flex:1;min-width:160px}
 .field{margin-bottom:12px}
 .field label{display:block;font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:6px;letter-spacing:.02em}
 
-/* Stats cards */
 .stats{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-bottom:20px}
 .stat{
   background:var(--surface);border:1px solid var(--border);border-radius:16px;
@@ -273,7 +268,6 @@ select.input option{background:#141722;color:var(--text)}
 .stat-value{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;line-height:1.1}
 .stat-label{font-size:11.5px;color:var(--text-2);margin-top:2px;font-weight:500}
 
-/* Song list */
 .song-list{display:flex;flex-direction:column;gap:3px}
 .song-row{
   display:flex;align-items:center;gap:14px;padding:9px 12px;border-radius:12px;
@@ -296,20 +290,17 @@ select.input option{background:#141722;color:var(--text)}
 .song-cover .hover-play svg{width:17px;height:17px;fill:#fff}
 .song-row:hover .song-cover .hover-play{opacity:1}
 .song-row:hover .song-cover{transform:scale(1.05)}
-
 .eq{display:flex;align-items:flex-end;gap:2px;height:15px;position:relative;z-index:1}
 .eq span{width:3px;background:#06070d;border-radius:2px;animation:eq 1s ease-in-out infinite}
 .eq span:nth-child(1){animation-delay:0s}
 .eq span:nth-child(2){animation-delay:.2s}
 .eq span:nth-child(3){animation-delay:.4s}
 .eq span:nth-child(4){animation-delay:.1s}
-
 .song-info{flex:1;min-width:0}
 .song-name{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:2px}
 .song-meta{font-size:11px;color:var(--text-3);font-variant-numeric:tabular-nums}
 .song-actions{display:flex;align-items:center;gap:2px;flex-shrink:0}
 
-/* Empty state */
 .empty{text-align:center;padding:44px 20px;color:var(--text-2)}
 .empty-icon{
   width:56px;height:56px;margin:0 auto 16px;border-radius:18px;
@@ -320,7 +311,6 @@ select.input option{background:#141722;color:var(--text)}
 .empty p{font-size:14.5px;font-weight:600;color:var(--text);margin-bottom:4px}
 .empty span{font-size:13px;color:var(--text-3)}
 
-/* Dropzone */
 .dropzone{
   border:2px dashed rgba(255,255,255,.12);border-radius:18px;
   padding:38px 24px;text-align:center;cursor:pointer;
@@ -337,7 +327,6 @@ select.input option{background:#141722;color:var(--text)}
 .dropzone p{font-size:13px;color:var(--text-2)}
 .dropzone strong{color:var(--cyan);font-weight:600}
 
-/* YouTube grid */
 .yt-wrap{margin-top:18px;border-radius:16px;overflow:hidden;border:1px solid var(--border);background:#000;box-shadow:var(--shadow-card)}
 .yt-wrap iframe{display:block;width:100%;aspect-ratio:16/9;border:none}
 .yt-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));margin-top:16px}
@@ -363,7 +352,6 @@ select.input option{background:#141722;color:var(--text)}
 .yt-card-del:hover{background:rgba(248,113,113,.9)}
 .yt-card-del svg{width:14px;height:14px;fill:#fff}
 @media(hover:none){.yt-card-del{opacity:1}}
-
 .yt-filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .yt-filter-chip{
   padding:8px 16px;border-radius:99px;border:1px solid var(--border);
@@ -372,7 +360,6 @@ select.input option{background:#141722;color:var(--text)}
 }
 .yt-filter-chip:hover{color:var(--text);border-color:var(--border-2);background:var(--surface-2)}
 .yt-filter-chip.active{background:var(--grad);color:#06070d;border-color:transparent;box-shadow:0 4px 16px -4px rgba(125,211,252,.5)}
-
 .yt-cat-badge{
   position:absolute;top:8px;left:8px;z-index:3;
   font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
@@ -382,7 +369,6 @@ select.input option{background:#141722;color:var(--text)}
 .yt-cat-badge[data-cat="Podcast"]{background:rgba(167,139,250,.9)}
 .yt-cat-badge[data-cat="Músicas"]{background:rgba(94,234,212,.9);color:#06070d}
 .yt-cat-badge[data-cat="Desenhos"]{background:rgba(251,113,133,.9)}
-
 .yt-channel-card{
   display:flex;align-items:center;gap:16px;padding:18px;border-radius:16px;
   background:var(--surface);border:1px solid var(--border);
@@ -396,9 +382,6 @@ select.input option{background:#141722;color:var(--text)}
 .yt-channel-name{font-size:15px;font-weight:700}
 .yt-channel-meta{font-size:12.5px;color:var(--text-3);margin-top:3px}
 
-/* ============================================
-   BÍBLIA — UI ESPECÍFICA
-   ============================================ */
 .bible-hero{
   text-align:center;padding:48px 24px;border-radius:var(--radius);
   background:linear-gradient(180deg,rgba(94,234,212,.06),transparent 70%),var(--surface);
@@ -419,7 +402,6 @@ select.input option{background:#141722;color:var(--text)}
 .bible-hero-icon svg{width:32px;height:32px}
 .bible-hero h3{font-size:22px;margin-bottom:10px;position:relative}
 .bible-hero p{font-size:14px;color:var(--text-2);max-width:420px;margin:0 auto 28px;line-height:1.7;position:relative}
-
 .bible-version-grid{
   display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
   max-width:520px;margin:0 auto 24px;position:relative;
@@ -433,28 +415,15 @@ select.input option{background:#141722;color:var(--text)}
 .bible-version-option.selected{border-color:var(--cyan);background:rgba(94,234,212,.06);box-shadow:0 0 0 3px rgba(94,234,212,.1)}
 .bible-version-option .ver-abbr{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;margin-bottom:4px}
 .bible-version-option .ver-name{font-size:11px;color:var(--text-2);line-height:1.3}
-
 .bible-install-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;position:relative}
-
 .bible-reader{padding:0}
 .bible-controls{
   display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;align-items:center;
   padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--border);
 }
 .bible-controls .input{flex:1;min-width:120px}
-.bible-controls .input.speed{flex:none;width:130px}
-.bible-audio-btn{
-  display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;
-  background:var(--grad-glow);border:1px solid var(--border);color:var(--text);
-  font-size:13px;font-weight:600;transition:all .2s var(--ease);
-}
-.bible-audio-btn:hover{background:rgba(94,234,212,.15);border-color:rgba(94,234,212,.4)}
-.bible-audio-btn.playing{background:var(--cyan);color:#06070d;border-color:transparent}
-.bible-audio-btn svg{width:16px;height:16px}
-
 .bible-nav{display:flex;gap:10px;margin-bottom:14px}
 .bible-nav .btn{flex:1}
-
 .bible-text{
   background:rgba(0,0,0,.2);border:1px solid var(--border);border-radius:16px;
   padding:28px;line-height:2;font-size:16px;max-height:560px;overflow-y:auto;
@@ -469,7 +438,6 @@ select.input option{background:#141722;color:var(--text)}
 .bible-text .verse-text{color:var(--text)}
 html[data-theme="light"] .bible-text{background:rgba(0,0,0,.02)}
 html[data-theme="light"] .bible-text .verse-text{color:var(--text)}
-
 .bible-progress{
   height:4px;border-radius:99px;background:var(--surface-2);overflow:hidden;margin-bottom:16px;
 }
@@ -477,7 +445,6 @@ html[data-theme="light"] .bible-text .verse-text{color:var(--text)}
   height:100%;background:var(--grad);border-radius:99px;
   transition:width .3s var(--ease);width:0%;
 }
-
 .bible-offline-badge{
   display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;
   background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.25);
@@ -485,9 +452,6 @@ html[data-theme="light"] .bible-text .verse-text{color:var(--text)}
 }
 .bible-offline-badge svg{width:13px;height:13px}
 
-/* ============================================
-   PLAYER — glass fixo
-   ============================================ */
 .player{
   position:fixed;left:0;right:0;bottom:0;height:calc(var(--player-h) + var(--safe-b));
   padding-bottom:var(--safe-b);z-index:100;
@@ -508,7 +472,6 @@ html[data-theme="light"] .bible-text .verse-text{color:var(--text)}
 .np-info{min-width:0;flex:1}
 .np-title{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .np-sub{font-size:11px;color:var(--text-3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
 .player-center{display:flex;flex-direction:column;align-items:center;gap:6px}
 .controls{display:flex;align-items:center;gap:5px}
 .ctrl{
@@ -527,10 +490,8 @@ html[data-theme="light"] .bible-text .verse-text{color:var(--text)}
 .ctrl-play:hover{filter:brightness(1.1);transform:scale(1.08)}
 .ctrl-play:active{transform:scale(.96)}
 .ctrl-play svg{width:18px;height:18px;fill:#06070d}
-
 .progress-row{display:flex;align-items:center;gap:10px;width:100%}
 .time{font-size:10.5px;color:var(--text-3);font-variant-numeric:tabular-nums;min-width:34px;text-align:center;user-select:none;font-weight:500}
-
 input[type=range]{
   -webkit-appearance:none;appearance:none;height:4px;border-radius:99px;cursor:pointer;outline:none;
   background:linear-gradient(to right,var(--cyan) 0%,var(--violet) var(--p,0%),rgba(255,255,255,.1) var(--p,0%),rgba(255,255,255,.1) 100%);
@@ -544,15 +505,11 @@ input[type=range]::-webkit-slider-thumb{
 }
 input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.2)}
 input[type=range]::-moz-range-thumb{width:13px;height:13px;border:none;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(94,234,212,.15)}
-
 .progress{width:100%}
 .player-right{display:flex;align-items:center;justify-content:flex-end;gap:8px}
 .vol-slider{width:90px}
 .mobile-play{display:none}
 
-/* ============================================
-   TOASTS E MODAIS
-   ============================================ */
 .toast-wrap{
   position:fixed;bottom:calc(var(--player-h) + 20px + var(--safe-b));
   right:20px;display:flex;flex-direction:column;gap:10px;z-index:400;
@@ -589,9 +546,6 @@ input[type=range]::-moz-range-thumb{width:13px;height:13px;border:none;border-ra
 .modal-actions{display:flex;gap:10px;margin-top:8px}
 .modal-actions .input{flex:1}
 
-/* ============================================
-   TEMA CLARO
-   ============================================ */
 html[data-theme="light"]{
   --bg:#f4f5fa;--bg-2:#eceef5;
   --surface:rgba(255,255,255,.7);--surface-2:rgba(0,0,0,.04);--surface-3:rgba(0,0,0,.07);
@@ -617,23 +571,23 @@ html[data-theme="light"] .ctrl-play{color:#fff}
 html[data-theme="light"] .ctrl-play svg{fill:#fff}
 html[data-theme="light"] .btn-primary{color:#0f1220}
 html[data-theme="light"] .brand-icon{color:#0f1220}
-html[data-theme="light"] .avatar{color:#0f1220}
+html[data-theme="light"] .avatar{color:#fff}
 html[data-theme="light"] .yt-cat-badge{color:#fff}
 html[data-theme="light"] .yt-cat-badge[data-cat="Músicas"]{color:#06070d}
 html[data-theme="light"] .bible-hero{background:linear-gradient(180deg,rgba(94,234,212,.1),transparent 70%),var(--surface)}
 html[data-theme="light"] .bible-version-option.selected{border-color:var(--cyan);background:rgba(94,234,212,.1)}
 html[data-theme="light"] .bible-text{background:rgba(0,0,0,.02)}
 
-/* ============================================
-   RESPONSIVO
-   ============================================ */
 @media(max-width:980px){
   :root{--player-h:74px}
   .sidebar{display:none}
   .topbar{height:58px;padding:0 16px;gap:10px}
   .topbar-logo{height:26px}
   .topbar-logo svg{height:26px}
-
+  .topbar-user-name{max-width:90px;font-size:11.5px}
+  .topbar-user{padding:2px 9px 2px 2px;gap:6px}
+  .topbar-user-avatar{width:20px;height:20px;font-size:10px}
+  .topbar-brand-row{gap:8px}
   .mobile-nav{
     display:flex;gap:8px;overflow-x:auto;padding:12px 16px;
     position:sticky;top:58px;z-index:24;
@@ -650,7 +604,6 @@ html[data-theme="light"] .bible-text{background:rgba(0,0,0,.02)}
     white-space:nowrap;flex-shrink:0;transition:all .2s var(--ease);
   }
   .chip.active{background:var(--grad);color:#06070d;border-color:transparent;font-weight:700}
-
   main{padding:20px 16px calc(var(--player-h) + 32px + var(--safe-b))}
   .card{padding:18px;border-radius:16px;margin-bottom:16px}
   .card-head h2{font-size:17px}
@@ -664,10 +617,8 @@ html[data-theme="light"] .bible-text{background:rgba(0,0,0,.02)}
   .bible-text{padding:20px;font-size:15px;line-height:1.8}
   .bible-controls{padding:12px}
   .bible-controls .input{min-width:100px}
-  .bible-controls .input.speed{width:110px}
   .bible-hero{padding:32px 18px}
   .bible-hero h3{font-size:19px}
-
   .player{
     height:calc(var(--player-h) + var(--safe-b));
     grid-template-columns:minmax(0,1fr) auto auto;
@@ -682,7 +633,6 @@ html[data-theme="light"] .bible-text{background:rgba(0,0,0,.02)}
   .mobile-play .ctrl svg{width:16px;height:16px}
   .mobile-play .ctrl-play{width:46px;height:46px}
   .mobile-play .ctrl-play svg{width:18px;height:18px}
-
   .toast-wrap{bottom:calc(var(--player-h) + 14px + var(--safe-b));right:12px;left:12px}
   .toast{max-width:none;font-size:13px;padding:12px 16px}
 }
@@ -694,11 +644,12 @@ html[data-theme="light"] .bible-text{background:rgba(0,0,0,.02)}
   .song-name{font-size:13px}
   .yt-grid{grid-template-columns:repeat(2,1fr)}
   .bible-version-grid{grid-template-columns:1fr 1fr}
-  .bible-controls .input.speed{width:100%;flex:1 1 100%}
-  .bible-audio-btn{flex:1;justify-content:center}
   .mobile-play .ctrl{width:33px;height:33px}
   .mobile-play .ctrl-play{width:42px;height:42px}
   .bible-text{font-size:14.5px;padding:16px}
+  .topbar-user-name{max-width:70px;font-size:11px}
+  .topbar-user{padding:2px 8px 2px 2px;gap:5px}
+  .topbar-user-avatar{width:19px;height:19px;font-size:9.5px}
 }
 
 @media(max-width:380px){
@@ -707,13 +658,13 @@ html[data-theme="light"] .bible-text{background:rgba(0,0,0,.02)}
   .stats{grid-template-columns:1fr}
   .yt-grid{grid-template-columns:1fr}
   .bible-version-grid{grid-template-columns:1fr}
+  .topbar-user-name{max-width:54px}
 }
 </style>
 </head>
 <body>
 
 <div class="app">
-  <!-- SIDEBAR -->
   <aside class="sidebar">
     <div class="brand">
       <div class="brand-icon">
@@ -724,7 +675,6 @@ html[data-theme="light"] .bible-text{background:rgba(0,0,0,.02)}
         <div class="brand-tag">Sua vibe</div>
       </div>
     </div>
-
     <div class="nav-label">Menu</div>
     <button class="nav-btn active" data-nav="home">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
@@ -742,48 +692,51 @@ html[data-theme="light"] .bible-text{background:rgba(0,0,0,.02)}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
       Bíblia
     </button>
-
     <div class="side-foot">
       <div class="avatar" id="sideAvatar">?</div>
       <div style="min-width:0">
         <div class="side-foot-name" id="sideName">Visitante</div>
-        <div class="side-foot-email" id="sideEmail">Sem perfil</div>
       </div>
     </div>
   </aside>
 
-  <!-- MAIN -->
   <div class="main">
     <header class="topbar">
       <div class="topbar-title">
-        <h1 id="pageTitle" class="topbar-logo" aria-label="Daplay">
-          <svg viewBox="0 0 190 34" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Daplay">
-            <defs>
-              <linearGradient id="dpTopGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#5eead4"/>
-                <stop offset="0.48" stop-color="#7dd3fc"/>
-                <stop offset="1" stop-color="#a78bfa"/>
-              </linearGradient>
-              <filter id="dpTopGlow" x="-50%" y="-50%" width="200%" height="200%">
-                <feGaussianBlur stdDeviation="2" result="b"/>
-                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-              </filter>
-            </defs>
-            <g transform="translate(1,1)">
-              <circle cx="16" cy="16" r="15.5" fill="url(#dpTopGrad)" opacity="0.16"/>
-              <circle cx="16" cy="16" r="15.5" fill="none" stroke="url(#dpTopGrad)" stroke-width="1.3"/>
-              <rect x="6" y="14" width="2" height="4" rx="1" fill="url(#dpTopGrad)"/>
-              <rect x="10" y="10" width="2" height="12" rx="1" fill="url(#dpTopGrad)"/>
-              <rect x="14" y="7.5" width="2" height="17" rx="1" fill="url(#dpTopGrad)"/>
-              <rect x="18" y="12" width="2" height="8" rx="1" fill="url(#dpTopGrad)"/>
-              <path d="M21.5 9.5 L28 16 L21.5 22.5 Z" fill="url(#dpTopGrad)" filter="url(#dpTopGlow)"/>
-            </g>
-            <text x="42" y="23" font-family="'Space Grotesk',sans-serif" font-size="19" font-weight="700" letter-spacing="-0.6" fill="url(#dpTopGrad)">Daplay</text>
-            <circle cx="132" cy="10" r="1.8" fill="#5eead4"/>
-            <circle cx="140" cy="10" r="1.2" fill="#7dd3fc" opacity="0.8"/>
-            <circle cx="146" cy="10" r="0.8" fill="#a78bfa" opacity="0.6"/>
-          </svg>
-        </h1>
+        <div class="topbar-brand-row">
+          <h1 id="pageTitle" class="topbar-logo" aria-label="Daplay">
+            <svg viewBox="0 0 190 34" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Daplay">
+              <defs>
+                <linearGradient id="dpTopGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#5eead4"/>
+                  <stop offset="0.48" stop-color="#7dd3fc"/>
+                  <stop offset="1" stop-color="#a78bfa"/>
+                </linearGradient>
+                <filter id="dpTopGlow" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur stdDeviation="2" result="b"/>
+                  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+              <g transform="translate(1,1)">
+                <circle cx="16" cy="16" r="15.5" fill="url(#dpTopGrad)" opacity="0.16"/>
+                <circle cx="16" cy="16" r="15.5" fill="none" stroke="url(#dpTopGrad)" stroke-width="1.3"/>
+                <rect x="6" y="14" width="2" height="4" rx="1" fill="url(#dpTopGrad)"/>
+                <rect x="10" y="10" width="2" height="12" rx="1" fill="url(#dpTopGrad)"/>
+                <rect x="14" y="7.5" width="2" height="17" rx="1" fill="url(#dpTopGrad)"/>
+                <rect x="18" y="12" width="2" height="8" rx="1" fill="url(#dpTopGrad)"/>
+                <path d="M21.5 9.5 L28 16 L21.5 22.5 Z" fill="url(#dpTopGrad)" filter="url(#dpTopGlow)"/>
+              </g>
+              <text x="42" y="23" font-family="'Space Grotesk',sans-serif" font-size="19" font-weight="700" letter-spacing="-0.6" fill="url(#dpTopGrad)">Daplay</text>
+              <circle cx="132" cy="10" r="1.8" fill="#5eead4"/>
+              <circle cx="140" cy="10" r="1.2" fill="#7dd3fc" opacity="0.8"/>
+              <circle cx="146" cy="10" r="0.8" fill="#a78bfa" opacity="0.6"/>
+            </svg>
+          </h1>
+          <div class="topbar-user" id="topbarUser" title="Perfil">
+            <div class="topbar-user-avatar" id="topbarUserAvatar">?</div>
+            <div class="topbar-user-name" id="topbarUserName">Visitante</div>
+          </div>
+        </div>
         <span id="pageSub">Sua música. Sua vibe.</span>
       </div>
       <div class="topbar-actions">
@@ -806,7 +759,6 @@ html[data-theme="light"] .bible-text{background:rgba(0,0,0,.02)}
     </nav>
 
     <main>
-      <!-- PAGE: HOME -->
       <section id="page-home">
         <div class="stats">
           <div class="stat">
@@ -827,7 +779,7 @@ html[data-theme="light"] .bible-text{background:rgba(0,0,0,.02)}
           <div class="card-head">
             <div>
               <h2>Músicas Adicionadas</h2>
-              <p>Últimas faixas da sua biblioteca</p>
+              <p>Todas as faixas da sua biblioteca</p>
             </div>
             <button class="btn btn-primary btn-sm" id="playAllRecentBtn">
               <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20"/></svg>
@@ -876,10 +828,6 @@ html[data-theme="light"] .bible-text{background:rgba(0,0,0,.02)}
               <label for="profileName">Nome</label>
               <input class="input" id="profileName" placeholder="Como quer ser chamado?">
             </div>
-            <div class="field" style="flex:1;min-width:140px;margin:0">
-              <label for="profileEmail">E-mail</label>
-              <input class="input" id="profileEmail" type="email" placeholder="voce@email.com">
-            </div>
           </div>
           <div style="margin-top:14px">
             <button class="btn btn-primary" id="saveProfileBtn">
@@ -890,7 +838,6 @@ html[data-theme="light"] .bible-text{background:rgba(0,0,0,.02)}
         </div>
       </section>
 
-      <!-- PAGE: FAVORITAS -->
       <section id="page-favorites" class="hidden">
         <div class="card">
           <div class="card-head">
@@ -907,7 +854,6 @@ html[data-theme="light"] .bible-text{background:rgba(0,0,0,.02)}
         </div>
       </section>
 
-      <!-- PAGE: YOUTUBE -->
       <section id="page-youtube" class="hidden">
         <div class="card">
           <div class="card-head">
@@ -974,17 +920,14 @@ html[data-theme="light"] .bible-text{background:rgba(0,0,0,.02)}
         </div>
       </section>
 
-      <!-- PAGE: BÍBLIA -->
       <section id="page-bible" class="hidden">
         <div class="card" style="padding:0;overflow:hidden">
-          <!-- Hero de instalação -->
           <div id="bibleInstallView" class="bible-hero">
             <div class="bible-hero-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
             </div>
             <h3>Bíblia Sagrada Offline</h3>
-            <p>Baixe os 66 livros completos e leia ou ouça onde quiser, sem internet. Escolha a versão:</p>
-
+            <p>Baixe os 66 livros completos e leia onde quiser, sem internet. Escolha a versão:</p>
             <div class="bible-version-grid" id="bibleVersionGrid">
               <div class="bible-version-option selected" data-ver="nvi">
                 <div class="ver-abbr">NVI</div>
@@ -999,11 +942,9 @@ html[data-theme="light"] .bible-text{background:rgba(0,0,0,.02)}
                 <div class="ver-name">Almeida Atualizada</div>
               </div>
             </div>
-
             <div class="bible-progress" id="bibleProgress" style="display:none; max-width:400px; margin:0 auto 20px;">
               <div class="fill" id="bibleProgressFill"></div>
             </div>
-
             <div class="bible-install-actions">
               <button class="btn btn-primary" id="bibleInstallBtn">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 5 17 10"/><line x1="12" y1="5" x2="12" y2="17"/></svg>
@@ -1016,7 +957,6 @@ html[data-theme="light"] .bible-text{background:rgba(0,0,0,.02)}
             </div>
           </div>
 
-          <!-- Leitor -->
           <div id="bibleReadView" class="hidden" style="padding:24px">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px">
               <div>
@@ -1035,16 +975,6 @@ html[data-theme="light"] .bible-text{background:rgba(0,0,0,.02)}
             <div class="bible-controls">
               <select class="input" id="bibleBookSelect" aria-label="Livro"></select>
               <select class="input" id="bibleChapterSelect" aria-label="Capítulo"></select>
-              <select class="input speed" id="bibleSpeedSelect" aria-label="Velocidade do áudio">
-                <option value="0.75">Lenta</option>
-                <option value="1.0" selected>Normal</option>
-                <option value="1.25">Rápida</option>
-                <option value="1.5">Muito Rápida</option>
-              </select>
-              <button class="bible-audio-btn" id="bibleAudioBtn" aria-label="Ouvir capítulo">
-                <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><polygon points="6 4 20 12 6 20"/></svg>
-                Ouvir
-              </button>
             </div>
 
             <div class="bible-nav">
@@ -1068,7 +998,6 @@ html[data-theme="light"] .bible-text{background:rgba(0,0,0,.02)}
   </div>
 </div>
 
-<!-- PLAYER -->
 <div class="player" id="player">
   <div class="np">
     <div class="np-cover" id="npCover">
@@ -1079,7 +1008,6 @@ html[data-theme="light"] .bible-text{background:rgba(0,0,0,.02)}
       <div class="np-sub" id="npSub">Selecione uma música</div>
     </div>
   </div>
-
   <div class="player-center">
     <div class="controls">
       <button class="ctrl" id="shuffleBtn" title="Aleatório" aria-label="Aleatório">
@@ -1104,12 +1032,10 @@ html[data-theme="light"] .bible-text{background:rgba(0,0,0,.02)}
       <span class="time" id="timeTotal">0:00</span>
     </div>
   </div>
-
   <div class="player-right">
     <button class="ctrl" id="muteBtn" title="Mudo" aria-label="Mudo"></button>
     <input type="range" class="vol-slider" id="volumeBar" min="0" max="100" value="80" aria-label="Volume">
   </div>
-
   <div class="mobile-play">
     <button class="ctrl" id="mobileShuffleBtn" title="Aleatório" aria-label="Aleatório">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
@@ -1138,12 +1064,8 @@ html[data-theme="light"] .bible-text{background:rgba(0,0,0,.02)}
 <script>
 'use strict';
 
-/* ============================================
-   UTILITÁRIOS
-   ============================================ */
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
 const fmtTime = (sec) => {
   if (!sec || !isFinite(sec) || sec <= 0) return '0:00';
   const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
@@ -1176,9 +1098,6 @@ const eqHTML = () => '<div class="eq"><span></span><span></span><span></span><sp
 const emptyHTML = (icon, title, sub) =>
   '<div class="empty"><div class="empty-icon">' + icon + '</div><p>' + title + '</p><span>' + sub + '</span></div>';
 
-/* ============================================
-   STORAGE (IndexedDB + localStorage)
-   ============================================ */
 const DB_NAME = 'daplay-db';
 let dbPromise = null;
 function openDB() {
@@ -1244,9 +1163,7 @@ const saveJSON = (key, val) => {
   try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
 };
 
-/* ============================================
-   STATE
-   ============================================ */
+const PRELOADED_SONGS = [{"id":"preloaded_001","name":"01 - Trazendo a Arca - Tua Graça Me Basta","size":16910356,"duration":0,"src":"musicas/01%20-%20Trazendo%20a%20Arca%20-%20Tua%20Gra%C3%A7a%20Me%20Basta.mp3"},{"id":"preloaded_002","name":"01 A Ele a Glória - Ao Vivo Gabriela Rocha (A Ele a Glória (Ao Vivo))","size":17679749,"duration":0,"src":"musicas/01%20A%20Ele%20a%20Gl%C3%B3ria%20-%20Ao%20Vivo%20Gabriela%20Rocha%20%28A%20Ele%20a%20Gl%C3%B3ria%20%28Ao%20Vivo%29%29.mp3"},{"id":"preloaded_003","name":"01 As Muitas Águas - Ao Vivo","size":16551000,"duration":0,"src":"musicas/01%20As%20Muitas%20%C3%81guas%20-%20Ao%20Vivo.mp3"},{"id":"preloaded_004","name":"01 Bom Bom Pai","size":10845616,"duration":0,"src":"musicas/01%20Bom%20Bom%20Pai.mp3"},{"id":"preloaded_005","name":"01 Caminho No Deserto Soraya Moraes (Caminho No Deserto)","size":13504323,"duration":0,"src":"musicas/01%20Caminho%20No%20Deserto%20Soraya%20Moraes%20%28Caminho%20No%20Deserto%29.mp3"},{"id":"preloaded_006","name":"01 Como Nunca Antes","size":11359158,"duration":0,"src":"musicas/01%20Como%20Nunca%20Antes.mp3"},{"id":"preloaded_007","name":"01 De Dentro pra Fora","size":12325496,"duration":0,"src":"musicas/01%20De%20Dentro%20pra%20Fora.mp3"},{"id":"preloaded_008","name":"01 Deus é Deus","size":10679035,"duration":0,"src":"musicas/01%20Deus%20%C3%A9%20Deus.mp3"},{"id":"preloaded_009","name":"01 Deus e Eu - Ao Vivo","size":9597388,"duration":0,"src":"musicas/01%20Deus%20e%20Eu%20-%20Ao%20Vivo.mp3"},{"id":"preloaded_010","name":"01 Deus Proverá","size":14371856,"duration":0,"src":"musicas/01%20Deus%20Prover%C3%A1.mp3"},{"id":"preloaded_011","name":"01 Ele Vem","size":20797475,"duration":0,"src":"musicas/01%20Ele%20Vem.mp3"},{"id":"preloaded_012","name":"01 Enche-me - Ao Vivo Isaias Saad, Gabriela Rocha (Enche-me (Ao Vivo))","size":18184448,"duration":0,"src":"musicas/01%20Enche-me%20-%20Ao%20Vivo%20Isaias%20Saad%2C%20Gabriela%20Rocha%20%28Enche-me%20%28Ao%20Vivo%29%29.mp3"},{"id":"preloaded_013","name":"01 Eu Sei Gabriela Gomes, Sync 3 (Eu Sei)","size":21967990,"duration":0,"src":"musicas/01%20Eu%20Sei%20Gabriela%20Gomes%2C%20Sync%203%20%28Eu%20Sei%29.mp3"},{"id":"preloaded_014","name":"01 Eu Te Vejo Em Tudo","size":13902064,"duration":0,"src":"musicas/01%20Eu%20Te%20Vejo%20Em%20Tudo.mp3"},{"id":"preloaded_015","name":"01 Grande é o Senhor - Ao Vivo Nívea Soares (Grande é o Senhor (Ao Vivo))","size":16695457,"duration":0,"src":"musicas/01%20Grande%20%C3%A9%20o%20Senhor%20-%20Ao%20Vivo%20N%C3%ADvea%20Soares%20%28Grande%20%C3%A9%20o%20Senhor%20%28Ao%20Vivo%29%29.mp3"},{"id":"preloaded_016","name":"01 Hosana - Ao Vivo","size":13114232,"duration":0,"src":"musicas/01%20Hosana%20-%20Ao%20Vivo.mp3"},{"id":"preloaded_017","name":"01 Inexplicável Amor - Ao Vivo Isaias Saad, Luma Elpidio (Inexplicável Amor (Ao Vivo))","size":13680685,"duration":0,"src":"musicas/01%20Inexplic%C3%A1vel%20Amor%20-%20Ao%20Vivo%20Isaias%20Saad%2C%20Luma%20Elpidio%20%28Inexplic%C3%A1vel%20Amor%20%28Ao%20Vivo%29%29.mp3"},{"id":"preloaded_018","name":"01 Jesus - Ao Vivo Nívea Soares (Jesus (Ao Vivo))","size":17658829,"duration":0,"src":"musicas/01%20Jesus%20-%20Ao%20Vivo%20N%C3%ADvea%20Soares%20%28Jesus%20%28Ao%20Vivo%29%29.mp3"},{"id":"preloaded_019","name":"01 Jó","size":12518968,"duration":0,"src":"musicas/01%20J%C3%B3.mp3"},{"id":"preloaded_020","name":"01 Me Leva Pra Casa","size":18680130,"duration":0,"src":"musicas/01%20Me%20Leva%20Pra%20Casa.mp3"},{"id":"preloaded_021","name":"01 Milagres - Ao Vivo","size":17408604,"duration":0,"src":"musicas/01%20Milagres%20-%20Ao%20Vivo.mp3"},{"id":"preloaded_022","name":"01 Mostra-me Tua Face - Ao Vivo","size":17658134,"duration":0,"src":"musicas/01%20Mostra-me%20Tua%20Face%20-%20Ao%20Vivo.mp3"},{"id":"preloaded_023","name":"01 Nada Mais Gabriel Guedes de Almeida (Nada Mais)","size":11632916,"duration":0,"src":"musicas/01%20Nada%20Mais%20Gabriel%20Guedes%20de%20Almeida%20%28Nada%20Mais%29.mp3"},{"id":"preloaded_024","name":"01 Não Pare Midian Lima (Não Pare)","size":11906650,"duration":0,"src":"musicas/01%20N%C3%A3o%20Pare%20Midian%20Lima%20%28N%C3%A3o%20Pare%29.mp3"},{"id":"preloaded_025","name":"01 Ousado Amor","size":13387178,"duration":0,"src":"musicas/01%20Ousado%20Amor.mp3"},{"id":"preloaded_026","name":"01 Outra Vez - Ao Vivo Diante do Trono, Ana Paula Valadão (Outra Vez (Ao Vivo))","size":16932677,"duration":0,"src":"musicas/01%20Outra%20Vez%20-%20Ao%20Vivo%20Diante%20do%20Trono%2C%20Ana%20Paula%20Valad%C3%A3o%20%28Outra%20Vez%20%28Ao%20Vivo%29%29.mp3"},{"id":"preloaded_027","name":"01 Para Onde Eu Irei_ - Live Church","size":19616270,"duration":0,"src":"musicas/01%20Para%20Onde%20Eu%20Irei_%20-%20Live%20Church.mp3"},{"id":"preloaded_028","name":"01 Pintor do Mundo","size":11695263,"duration":0,"src":"musicas/01%20Pintor%20do%20Mundo.mp3"},{"id":"preloaded_029","name":"01 Que Amor É Esse","size":17127232,"duration":0,"src":"musicas/01%20Que%20Amor%20%C3%89%20Esse.mp3"},{"id":"preloaded_030","name":"01 Ser Mudado","size":13834625,"duration":0,"src":"musicas/01%20Ser%20Mudado.mp3"},{"id":"preloaded_031","name":"01 Seu Amor LUDI, Isaias Saad (Seu Amor)","size":13630743,"duration":0,"src":"musicas/01%20Seu%20Amor%20LUDI%2C%20Isaias%20Saad%20%28Seu%20Amor%29.mp3"},{"id":"preloaded_032","name":"01 Sinto Fluir - Ao Vivo Marcelo Markes, Casa Worship (Sinto Fluir (Ao Vivo))","size":18675559,"duration":0,"src":"musicas/01%20Sinto%20Fluir%20-%20Ao%20Vivo%20Marcelo%20Markes%2C%20Casa%20Worship%20%28Sinto%20Fluir%20%28Ao%20Vivo%29%29.mp3"},{"id":"preloaded_033","name":"01 Só Quero Queimar - Ao Vivo","size":21212621,"duration":0,"src":"musicas/01%20S%C3%B3%20Quero%20Queimar%20-%20Ao%20Vivo.mp3"},{"id":"preloaded_034","name":"01 Sou Casa - Ao Vivo","size":14606927,"duration":0,"src":"musicas/01%20Sou%20Casa%20-%20Ao%20Vivo.mp3"},{"id":"preloaded_035","name":"01 Sou Casa (Ao Vivo) Elizeu Alves, André Aquino (Sou Casa (Ao Vivo))","size":11166912,"duration":0,"src":"musicas/01%20Sou%20Casa%20%28Ao%20Vivo%29%20Elizeu%20Alves%2C%20Andr%C3%A9%20Aquino%20%28Sou%20Casa%20%28Ao%20Vivo%29%29.mp3"},{"id":"preloaded_036","name":"01 Tua Presença Paulo Neto (Tua Presença)","size":11590051,"duration":0,"src":"musicas/01%20Tua%20Presen%C3%A7a%20Paulo%20Neto%20%28Tua%20Presen%C3%A7a%29.mp3"},{"id":"preloaded_037","name":"01 Tuas Águas","size":12438913,"duration":0,"src":"musicas/01%20Tuas%20%C3%81guas.mp3"},{"id":"preloaded_038","name":"01 Tudo O Que Sou Julia Vitória (Tudo O Que Sou)","size":10964168,"duration":0,"src":"musicas/01%20Tudo%20O%20Que%20Sou%20Julia%20Vit%C3%B3ria%20%28Tudo%20O%20Que%20Sou%29.mp3"},{"id":"preloaded_039","name":"01 Vem Julia Vitória (Vem)","size":15478105,"duration":0,"src":"musicas/01%20Vem%20Julia%20Vit%C3%B3ria%20%28Vem%29.mp3"},{"id":"preloaded_040","name":"01 Vitorioso És - Ao Vivo Gabriel Guedes de Almeida (Vitorioso És (Ao Vivo))","size":14324599,"duration":0,"src":"musicas/01%20Vitorioso%20%C3%89s%20-%20Ao%20Vivo%20Gabriel%20Guedes%20de%20Almeida%20%28Vitorioso%20%C3%89s%20%28Ao%20Vivo%29%29.mp3"},{"id":"preloaded_041","name":"01 Volto os Meus Olhos _ Vem Derrama Dunamis Music, Rapha Gonçalves (Volto os Meus Olhos _ Vem Derrama)","size":17426933,"duration":0,"src":"musicas/01%20Volto%20os%20Meus%20Olhos%20_%20Vem%20Derrama%20Dunamis%20Music%2C%20Rapha%20Gon%C3%A7alves%20%28Volto%20os%20Meus%20Olhos%20_%20Vem%20Derrama%29.mp3"},{"id":"preloaded_042","name":"01 Yeshua - Ao Vivo","size":13752258,"duration":0,"src":"musicas/01%20Yeshua%20-%20Ao%20Vivo.mp3"},{"id":"preloaded_043","name":"02 Céu","size":16920696,"duration":0,"src":"musicas/02%20C%C3%A9u.mp3"},{"id":"preloaded_044","name":"02 Deus do Secreto","size":14851274,"duration":0,"src":"musicas/02%20Deus%20do%20Secreto.mp3"},{"id":"preloaded_045","name":"02 Glória Em Glória","size":26093969,"duration":0,"src":"musicas/02%20Gl%C3%B3ria%20Em%20Gl%C3%B3ria.mp3"},{"id":"preloaded_046","name":"02 Lindo És + Só Quero Ver Você - Ao Vivo","size":17943612,"duration":0,"src":"musicas/02%20Lindo%20%C3%89s%20%2B%20S%C3%B3%20Quero%20Ver%20Voc%C3%AA%20-%20Ao%20Vivo.mp3"},{"id":"preloaded_047","name":"02 Mesmo Sem Entender Thalles Roberto (Saudade, Vol_ 1)","size":8987233,"duration":0,"src":"musicas/02%20Mesmo%20Sem%20Entender%20Thalles%20Roberto%20%28Saudade%2C%20Vol_%201%29.mp3"},{"id":"preloaded_048","name":"02 O Fogo Nunca Dorme","size":12575680,"duration":0,"src":"musicas/02%20O%20Fogo%20Nunca%20Dorme.mp3"},{"id":"preloaded_049","name":"02 Ressuscita-me","size":14012387,"duration":0,"src":"musicas/02%20Ressuscita-me.mp3"},{"id":"preloaded_050","name":"03 - Isaías Saad - Bondade de Deus","size":15199008,"duration":0,"src":"musicas/03%20-%20Isa%C3%ADas%20Saad%20-%20Bondade%20de%20Deus.mp3"},{"id":"preloaded_051","name":"03 Ele Vem - Ao Vivo Gabriel Guedes de Almeida (Eterno Presente (Ao Vivo))","size":20917896,"duration":0,"src":"musicas/03%20Ele%20Vem%20-%20Ao%20Vivo%20Gabriel%20Guedes%20de%20Almeida%20%28Eterno%20Presente%20%28Ao%20Vivo%29%29.mp3"},{"id":"preloaded_052","name":"03 Eu Vou Construir - Ao Vivo","size":19422131,"duration":0,"src":"musicas/03%20Eu%20Vou%20Construir%20-%20Ao%20Vivo.mp3"},{"id":"preloaded_053","name":"03 Me Ajude A Melhorar","size":8942550,"duration":0,"src":"musicas/03%20Me%20Ajude%20A%20Melhorar.mp3"},{"id":"preloaded_054","name":"03 Quero Conhecer Jesus","size":14421867,"duration":0,"src":"musicas/03%20Quero%20Conhecer%20Jesus.mp3"},{"id":"preloaded_055","name":"04 - Aline Barros - Jeová Jireh","size":15728053,"duration":0,"src":"musicas/04%20-%20Aline%20Barros%20-%20Jeov%C3%A1%20Jireh.mp3"},{"id":"preloaded_056","name":"05 - Jefferson _ Suellen - Vem Me Buscar (Ao Vivo)","size":16893548,"duration":0,"src":"musicas/05%20-%20Jefferson%20_%20Suellen%20-%20Vem%20Me%20Buscar%20%28Ao%20Vivo%29.mp3"},{"id":"preloaded_057","name":"05 Eu Navegarei","size":18925284,"duration":0,"src":"musicas/05%20Eu%20Navegarei.mp3"},{"id":"preloaded_058","name":"05 Galileu - Ao Vivo","size":13171035,"duration":0,"src":"musicas/05%20Galileu%20-%20Ao%20Vivo.mp3"},{"id":"preloaded_059","name":"05 Grandes Coisas - Ao Vivo","size":12197419,"duration":0,"src":"musicas/05%20Grandes%20Coisas%20-%20Ao%20Vivo.mp3"},{"id":"preloaded_060","name":"06 - Fernandinho - Único (Live)","size":17006000,"duration":0,"src":"musicas/06%20-%20Fernandinho%20-%20%C3%9Anico%20%28Live%29.mp3"},{"id":"preloaded_061","name":"06 - Maria Marçal - Deserto (Ao Vivo)","size":10891477,"duration":0,"src":"musicas/06%20-%20Maria%20Mar%C3%A7al%20-%20Deserto%20%28Ao%20Vivo%29.mp3"},{"id":"preloaded_062","name":"06 Liberta-Me de Mim","size":17210533,"duration":0,"src":"musicas/06%20Liberta-Me%20de%20Mim.mp3"},{"id":"preloaded_063","name":"06 O Carpinteiro - Ao Vivo","size":33538218,"duration":0,"src":"musicas/06%20O%20Carpinteiro%20-%20Ao%20Vivo.mp3"},{"id":"preloaded_064","name":"06 Oh, Quão Lindo Esse Nome É","size":13745747,"duration":0,"src":"musicas/06%20Oh%2C%20Qu%C3%A3o%20Lindo%20Esse%20Nome%20%C3%89.mp3"},{"id":"preloaded_065","name":"06 Totalmente Teu - Ao Vivo","size":13118522,"duration":0,"src":"musicas/06%20Totalmente%20Teu%20-%20Ao%20Vivo.mp3"},{"id":"preloaded_066","name":"07 Oceanos (Onde Meus Pés Podem F__) [Oceans Where Feet May Fail]","size":20090661,"duration":0,"src":"musicas/07%20Oceanos%20%28Onde%20Meus%20P%C3%A9s%20Podem%20F__%29%20%5BOceans%20Where%20Feet%20May%20Fail%5D.mp3"},{"id":"preloaded_067","name":"07 Tua Alegria É a Minha Força - Ao Vivo","size":9582408,"duration":0,"src":"musicas/07%20Tua%20Alegria%20%C3%89%20a%20Minha%20For%C3%A7a%20-%20Ao%20Vivo.mp3"},{"id":"preloaded_068","name":"08 Alfa e Ômega (1)","size":14884879,"duration":0,"src":"musicas/08%20Alfa%20e%20%C3%94mega%20%281%29.mp3"},{"id":"preloaded_069","name":"08 Alfa e Ômega","size":14759276,"duration":0,"src":"musicas/08%20Alfa%20e%20%C3%94mega.mp3"},{"id":"preloaded_070","name":"08 Manancial - Ao Vivo","size":19799802,"duration":0,"src":"musicas/08%20Manancial%20-%20Ao%20Vivo.mp3"},{"id":"preloaded_071","name":"08 O Senhor É Bom - Ao Vivo","size":17571877,"duration":0,"src":"musicas/08%20O%20Senhor%20%C3%89%20Bom%20-%20Ao%20Vivo.mp3"},{"id":"preloaded_072","name":"08 Vai Valer a Pena","size":15752146,"duration":0,"src":"musicas/08%20Vai%20Valer%20a%20Pena.mp3"},{"id":"preloaded_073","name":"09 - Trazendo a Arca - Tua Graça Me Basta","size":16910356,"duration":0,"src":"musicas/09%20-%20Trazendo%20a%20Arca%20-%20Tua%20Gra%C3%A7a%20Me%20Basta.mp3"},{"id":"preloaded_074","name":"09 Hey Pai - Ao Vivo","size":9160751,"duration":0,"src":"musicas/09%20Hey%20Pai%20-%20Ao%20Vivo.mp3"},{"id":"preloaded_075","name":"09 Ninguém Explica Deus - Ao Vivo","size":15780211,"duration":0,"src":"musicas/09%20Ningu%C3%A9m%20Explica%20Deus%20-%20Ao%20Vivo.mp3"},{"id":"preloaded_076","name":"09 Teu Reino (1)","size":13428404,"duration":0,"src":"musicas/09%20Teu%20Reino%20%281%29.mp3"},{"id":"preloaded_077","name":"09 Teu Reino","size":13565991,"duration":0,"src":"musicas/09%20Teu%20Reino.mp3"},{"id":"preloaded_078","name":"10 - Marcelo Markes - Eu Tenho Você","size":16030516,"duration":0,"src":"musicas/10%20-%20Marcelo%20Markes%20-%20Eu%20Tenho%20Voc%C3%AA.mp3"},{"id":"preloaded_079","name":"10 Maranata - Ao Vivo Ministério Avivah, Fernanda Madaloni (Maranata) (1)","size":15553413,"duration":0,"src":"musicas/10%20Maranata%20-%20Ao%20Vivo%20Minist%C3%A9rio%20Avivah%2C%20Fernanda%20Madaloni%20%28Maranata%29%20%281%29.mp3"},{"id":"preloaded_080","name":"10 Maranata - Ao Vivo Ministério Avivah, Fernanda Madaloni (Maranata)","size":15553413,"duration":0,"src":"musicas/10%20Maranata%20-%20Ao%20Vivo%20Minist%C3%A9rio%20Avivah%2C%20Fernanda%20Madaloni%20%28Maranata%29.mp3"},{"id":"preloaded_081","name":"10 Ouvir o Teu Falar - Ao Vivo","size":16227977,"duration":0,"src":"musicas/10%20Ouvir%20o%20Teu%20Falar%20-%20Ao%20Vivo.mp3"},{"id":"preloaded_082","name":"11 - Cassiane - Hino da Vitória (Ao Vivo)","size":11130583,"duration":0,"src":"musicas/11%20-%20Cassiane%20-%20Hino%20da%20Vit%C3%B3ria%20%28Ao%20Vivo%29.mp3"},{"id":"preloaded_083","name":"11 Aquieta Minh_alma","size":17321591,"duration":0,"src":"musicas/11%20Aquieta%20Minh_alma.mp3"},{"id":"preloaded_084","name":"11 Se Eu Me Humilhar - Ao Vivo Discopraise (Palavra, Som e Poder (Ao Vivo))","size":17405986,"duration":0,"src":"musicas/11%20Se%20Eu%20Me%20Humilhar%20-%20Ao%20Vivo%20Discopraise%20%28Palavra%2C%20Som%20e%20Poder%20%28Ao%20Vivo%29%29.mp3"},{"id":"preloaded_085","name":"13 - Davi Sacer - Deus de Promessas","size":13753769,"duration":0,"src":"musicas/13%20-%20Davi%20Sacer%20-%20Deus%20de%20Promessas.mp3"},{"id":"preloaded_086","name":"14 - Kellen Byanca - Por Causa Dele (Ao Vivo)","size":5821527,"duration":0,"src":"musicas/14%20-%20Kellen%20Byanca%20-%20Por%20Causa%20Dele%20%28Ao%20Vivo%29.mp3"},{"id":"preloaded_087","name":"15 - Jessé Aguiar - Alívio","size":11548892,"duration":0,"src":"musicas/15%20-%20Jess%C3%A9%20Aguiar%20-%20Al%C3%ADvio.mp3"},{"id":"preloaded_088","name":"16 - Kellen Byanca - Por Causa Dele (Ao Vivo)","size":14280812,"duration":0,"src":"musicas/16%20-%20Kellen%20Byanca%20-%20Por%20Causa%20Dele%20%28Ao%20Vivo%29.mp3"},{"id":"preloaded_089","name":"23 - Fernandinho - Não Mais Escravos (Ao Vivo)","size":14907276,"duration":0,"src":"musicas/23%20-%20Fernandinho%20-%20N%C3%A3o%20Mais%20Escravos%20%28Ao%20Vivo%29.mp3"},{"id":"preloaded_090","name":"26 - Gabriela Rocha - Eu Creio (Believe For It)","size":15480989,"duration":0,"src":"musicas/26%20-%20Gabriela%20Rocha%20-%20Eu%20Creio%20%28Believe%20For%20It%29.mp3"},{"id":"preloaded_091","name":"27 - Aline Barros - Refinador (Refiner)","size":12409553,"duration":0,"src":"musicas/27%20-%20Aline%20Barros%20-%20Refinador%20%28Refiner%29.mp3"},{"id":"preloaded_092","name":"28 - Aline Barros - Consagração _ Louvor ao Rei (Ao Vivo) (1)","size":18100925,"duration":0,"src":"musicas/28%20-%20Aline%20Barros%20-%20Consagra%C3%A7%C3%A3o%20_%20Louvor%20ao%20Rei%20%28Ao%20Vivo%29%20%281%29.mp3"},{"id":"preloaded_093","name":"28 - Aline Barros - Consagração _ Louvor ao Rei (Ao Vivo)","size":18100925,"duration":0,"src":"musicas/28%20-%20Aline%20Barros%20-%20Consagra%C3%A7%C3%A3o%20_%20Louvor%20ao%20Rei%20%28Ao%20Vivo%29.mp3"},{"id":"preloaded_094","name":"28 - Kemuel - Algo Novo (feat. Lukas Agustinho) (Ao Vivo)","size":16433587,"duration":0,"src":"musicas/28%20-%20Kemuel%20-%20Algo%20Novo%20%28feat.%20Lukas%20Agustinho%29%20%28Ao%20Vivo%29.mp3"},{"id":"preloaded_095","name":"29 - Toque no Altar - Deus de Promessas","size":19923246,"duration":0,"src":"musicas/29%20-%20Toque%20no%20Altar%20-%20Deus%20de%20Promessas.mp3"},{"id":"preloaded_096","name":"30 - Isaías Saad - Ruja o Leão _ Que Se Abram Os Céus (Ao Vivo)","size":18341900,"duration":0,"src":"musicas/30%20-%20Isa%C3%ADas%20Saad%20-%20Ruja%20o%20Le%C3%A3o%20_%20Que%20Se%20Abram%20Os%20C%C3%A9us%20%28Ao%20Vivo%29.mp3"},{"id":"preloaded_097","name":"31 - Soraya Moraes - Quão Grande é o Meu Deus","size":13198445,"duration":0,"src":"musicas/31%20-%20Soraya%20Moraes%20-%20Qu%C3%A3o%20Grande%20%C3%A9%20o%20Meu%20Deus.mp3"},{"id":"preloaded_098","name":"32 - Juliano Son - Lindo És _ Só Quero Ver Você (Ao Vivo)","size":18031091,"duration":0,"src":"musicas/32%20-%20Juliano%20Son%20-%20Lindo%20%C3%89s%20_%20S%C3%B3%20Quero%20Ver%20Voc%C3%AA%20%28Ao%20Vivo%29.mp3"},{"id":"preloaded_099","name":"34 - Gabriel Guedes de Almeida - A Bênção","size":14386476,"duration":0,"src":"musicas/34%20-%20Gabriel%20Guedes%20de%20Almeida%20-%20A%20B%C3%AAn%C3%A7%C3%A3o.mp3"},{"id":"preloaded_100","name":"35 - Ministério Zoe - Aquieta Minh_alma","size":17151238,"duration":0,"src":"musicas/35%20-%20Minist%C3%A9rio%20Zoe%20-%20Aquieta%20Minh_alma.mp3"},{"id":"preloaded_101","name":"35 - Soraya Moraes - Caminho no Deserto","size":13493802,"duration":0,"src":"musicas/35%20-%20Soraya%20Moraes%20-%20Caminho%20no%20Deserto.mp3"},{"id":"preloaded_102","name":"36 - Leonardo Gonçalves - Getsêmani","size":10998202,"duration":0,"src":"musicas/36%20-%20Leonardo%20Gon%C3%A7alves%20-%20Gets%C3%AAmani.mp3"},{"id":"preloaded_103","name":"37 - Alessandro Vilas Boas - Quero Conhecer Jesus (Ao Vivo)","size":20362779,"duration":0,"src":"musicas/37%20-%20Alessandro%20Vilas%20Boas%20-%20Quero%20Conhecer%20Jesus%20%28Ao%20Vivo%29.mp3"},{"id":"preloaded_104","name":"39 - Ludmila Ferber - Os Sonhos de Deus","size":16849427,"duration":0,"src":"musicas/39%20-%20Ludmila%20Ferber%20-%20Os%20Sonhos%20de%20Deus.mp3"},{"id":"preloaded_105","name":"40 - Fernanda Brum - Espírito Santo","size":10497721,"duration":0,"src":"musicas/40%20-%20Fernanda%20Brum%20-%20Esp%C3%ADrito%20Santo.mp3"},{"id":"preloaded_106","name":"41 - Cassiane - Com Muito Louvor","size":12364479,"duration":0,"src":"musicas/41%20-%20Cassiane%20-%20Com%20Muito%20Louvor.mp3"},{"id":"preloaded_107","name":"43 - Bruna Karla - Sou Humano","size":11748467,"duration":0,"src":"musicas/43%20-%20Bruna%20Karla%20-%20Sou%20Humano.mp3"},{"id":"preloaded_108","name":"44 - Nivea Soares - Teu Amor Não Falha (Ao Vivo)","size":14743655,"duration":0,"src":"musicas/44%20-%20Nivea%20Soares%20-%20Teu%20Amor%20N%C3%A3o%20Falha%20%28Ao%20Vivo%29.mp3"},{"id":"preloaded_109","name":"45 - MORADA - Para Que Entre o Rei (Ao Vivo)","size":16255594,"duration":0,"src":"musicas/45%20-%20MORADA%20-%20Para%20Que%20Entre%20o%20Rei%20%28Ao%20Vivo%29.mp3"},{"id":"preloaded_110","name":"46 - Leonardo Gonçalves - Acredito (We Believe)","size":9227000,"duration":0,"src":"musicas/46%20-%20Leonardo%20Gon%C3%A7alves%20-%20Acredito%20%28We%20Believe%29.mp3"},{"id":"preloaded_111","name":"46 - Nani Azevedo - Adorador por Excelência","size":5454118,"duration":0,"src":"musicas/46%20-%20Nani%20Azevedo%20-%20Adorador%20por%20Excel%C3%AAncia.mp3"},{"id":"preloaded_112","name":"47 - Nani Azevedo - Adorador por Excelência","size":13462514,"duration":0,"src":"musicas/47%20-%20Nani%20Azevedo%20-%20Adorador%20por%20Excel%C3%AAncia.mp3"},{"id":"preloaded_113","name":"47 - Thalles Roberto - Eu Escolho Deus (Ao Vivo)","size":9789238,"duration":0,"src":"musicas/47%20-%20Thalles%20Roberto%20-%20Eu%20Escolho%20Deus%20%28Ao%20Vivo%29.mp3"},{"id":"preloaded_114","name":"48 - Anderson Freire - Raridade","size":12051159,"duration":0,"src":"musicas/48%20-%20Anderson%20Freire%20-%20Raridade.mp3"},{"id":"preloaded_115","name":"49 - Diante do Trono - Canção do Apocalipse","size":17669261,"duration":0,"src":"musicas/49%20-%20Diante%20do%20Trono%20-%20Can%C3%A7%C3%A3o%20do%20Apocalipse.mp3"},{"id":"preloaded_116","name":"50 - Laura Souguellis - Em Teus Braços","size":29526331,"duration":0,"src":"musicas/50%20-%20Laura%20Souguellis%20-%20Em%20Teus%20Bra%C3%A7os.mp3"},{"id":"preloaded_117","name":"50 - Toque no Altar - Toda Sorte De Bençãos","size":4362425,"duration":0,"src":"musicas/50%20-%20Toque%20no%20Altar%20-%20Toda%20Sorte%20De%20Ben%C3%A7%C3%A3os.mp3"},{"id":"preloaded_118","name":"55 - Israel Salazar - Aviva-Nos (Acústico)","size":9824706,"duration":0,"src":"musicas/55%20-%20Israel%20Salazar%20-%20Aviva-Nos%20%28Ac%C3%BAstico%29.mp3"},{"id":"preloaded_119","name":"62 - Israel Salazar - Canção Ao Cordeiro (Acústico)","size":11189361,"duration":0,"src":"musicas/62%20-%20Israel%20Salazar%20-%20Can%C3%A7%C3%A3o%20Ao%20Cordeiro%20%28Ac%C3%BAstico%29.mp3"},{"id":"preloaded_120","name":"69 - Yelitza Cintron - Onde Estaria Eu","size":15241758,"duration":0,"src":"musicas/69%20-%20Yelitza%20Cintron%20-%20Onde%20Estaria%20Eu.mp3"},{"id":"preloaded_121","name":"70 - Izaac Santos - Como a Corça","size":15814397,"duration":0,"src":"musicas/70%20-%20Izaac%20Santos%20-%20Como%20a%20Cor%C3%A7a.mp3"},{"id":"preloaded_122","name":"75 - Klebson Kollins - O Verbo (Alfa e Ômega) (Ao Vivo)","size":10876374,"duration":0,"src":"musicas/75%20-%20Klebson%20Kollins%20-%20O%20Verbo%20%28Alfa%20e%20%C3%94mega%29%20%28Ao%20Vivo%29.mp3"},{"id":"preloaded_123","name":"76 - Leandro Borges - Era Deus (Ao Vivo)","size":11497779,"duration":0,"src":"musicas/76%20-%20Leandro%20Borges%20-%20Era%20Deus%20%28Ao%20Vivo%29.mp3"},{"id":"preloaded_124","name":"78 - Diego Natan - Perfeito em Seus Caminhos","size":8323215,"duration":0,"src":"musicas/78%20-%20Diego%20Natan%20-%20Perfeito%20em%20Seus%20Caminhos.mp3"},{"id":"preloaded_125","name":"O Escudo","size":10804495,"duration":0,"src":"musicas/O%20Escudo.mp3"},{"id":"preloaded_126","name":"Preto no Branco Gabriela Rocha Preto no Branco Preto no Branco feat. Gabriela Rocha-Ninguém Explica Deus","size":15567062,"duration":0,"src":"musicas/Preto%20no%20Branco%20Gabriela%20Rocha%20Preto%20no%20Branco%20Preto%20no%20Branco%20feat.%20Gabriela%20Rocha-Ningu%C3%A9m%20Explica%20Deus.mp3"},{"id":"preloaded_127","name":"Vai Valer a Pena","size":15595772,"duration":0,"src":"musicas/Vai%20Valer%20a%20Pena.mp3"}];
 const state = {
   songs: loadJSON(LS_KEYS.songs, []),
   favorites: loadJSON(LS_KEYS.favorites, []),
@@ -1264,9 +1181,18 @@ const state = {
   bibleVersionKey: null
 };
 ['songs','favorites','ytVideos'].forEach(k => { if (!Array.isArray(state[k])) state[k] = []; });
+const PRELOADED_KEY = 'daplay.preloadedSongs.v1';
+if (localStorage.getItem(PRELOADED_KEY) !== '1') {
+  const existingIds = new Set(state.songs.map(song => song.id));
+  const addedAt = Date.now();
+  PRELOADED_SONGS.forEach(song => {
+    if (!existingIds.has(song.id)) state.songs.push({ ...song, addedAt });
+  });
+  saveJSON(LS_KEYS.songs, state.songs);
+  localStorage.setItem(PRELOADED_KEY, '1');
+}
 
 let ytFilter = 'all';
-let currentUtterance = null;
 
 const audio = new Audio();
 audio.preload = 'metadata';
@@ -1275,9 +1201,6 @@ audio.volume = 0.8;
 const getSong = (id) => state.songs.find(s => s.id === id) || null;
 const getYtByVideoId = (videoId) => state.ytVideos.find(v => v.videoId === videoId) || null;
 
-/* ============================================
-   TOAST
-   ============================================ */
 function toast(msg, type) {
   type = type || 'info';
   const el = document.createElement('div');
@@ -1291,14 +1214,11 @@ function toast(msg, type) {
   }, 3200);
 }
 
-/* ============================================
-   NAVEGAÇÃO
-   ============================================ */
 const PAGE_META = {
   home: { title: 'Início', sub: 'Sua música. Sua vibe.' },
   favorites: { title: 'Favoritas', sub: 'As músicas que você ama' },
   youtube: { title: 'YouTube', sub: 'Vídeos salvos' },
-  bible: { title: 'Bíblia Offline', sub: 'Leitura e áudio' }
+  bible: { title: 'Bíblia Offline', sub: 'Leitura' }
 };
 
 function showPage(name) {
@@ -1314,9 +1234,6 @@ function showPage(name) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-/* ============================================
-   IMPORTAÇÃO DE MÚSICAS
-   ============================================ */
 function getAudioDuration(file) {
   return new Promise((resolve) => {
     const url = URL.createObjectURL(file);
@@ -1359,9 +1276,6 @@ async function importFiles(fileList) {
   if (added > 0) { toast(added + ' música(s) adicionada(s).', 'success'); showPage('home'); }
 }
 
-/* ============================================
-   PLAYER
-   ============================================ */
 async function playSong(id, queue) {
   const song = getSong(id);
   if (!song) return;
@@ -1378,14 +1292,20 @@ async function playSong(id, queue) {
     state.currentYtVideoId = null;
   }
 
-  let blob = null;
-  try { blob = await idbGet('blobs', id); } catch (e) { console.warn(e); }
-  if (!blob) { toast('Arquivo não encontrado.', 'error'); return; }
+  let source = null;
+  if (song.src) {
+    source = new URL(song.src, document.baseURI).href;
+  } else {
+    let blob = null;
+    try { blob = await idbGet('blobs', id); } catch (e) { console.warn(e); }
+    if (!blob) { toast('Arquivo não encontrado.', 'error'); return; }
+    source = URL.createObjectURL(blob);
+  }
 
   if (state.currentObjectURL) URL.revokeObjectURL(state.currentObjectURL);
-  state.currentObjectURL = URL.createObjectURL(blob);
+  state.currentObjectURL = song.src ? null : source;
   state.currentId = id; state.currentType = 'local';
-  audio.src = state.currentObjectURL;
+  audio.src = source;
   try { await audio.play(); } catch (e) { console.warn('Autoplay', e); }
   renderPlayer(); renderAll();
 }
@@ -1475,9 +1395,6 @@ function renderPlayer() {
   $('mobileRepeatBtn').classList.toggle('active', state.repeat !== 'off');
 }
 
-/* ============================================
-   SONG ROWS
-   ============================================ */
 function buildSongRow(song, opts) {
   opts = opts || {};
   const isFav = state.favorites.indexOf(song.id) !== -1;
@@ -1498,9 +1415,6 @@ function buildSongRow(song, opts) {
   return row;
 }
 
-/* ============================================
-   RENDER
-   ============================================ */
 function renderAll() {
   renderFavorites(); renderRecent(); renderYtVideos(); renderHomeYt();
 }
@@ -1516,15 +1430,12 @@ function renderFavorites() {
 
 function renderRecent() {
   const list = $('recentList'); if (!list) return;
-  const recent = state.songs.slice().sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0)).slice(0, 6);
+  const all = state.songs.slice().sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0));
   list.innerHTML = '';
-  if (!recent.length) { list.innerHTML = emptyHTML(ICONS.note, 'Nada por aqui ainda', 'Importe suas primeiras músicas acima.'); return; }
-  recent.forEach(song => list.appendChild(buildSongRow(song)));
+  if (!all.length) { list.innerHTML = emptyHTML(ICONS.note, 'Nada por aqui ainda', 'Importe suas primeiras músicas acima.'); return; }
+  all.forEach(song => list.appendChild(buildSongRow(song)));
 }
 
-/* ============================================
-   YOUTUBE
-   ============================================ */
 function renderYtVideos() {
   const grid = $('ytSavedGrid'); if (!grid) return;
   const total = state.ytVideos.length;
@@ -1612,7 +1523,6 @@ function parseYouTubeId(url) {
 /* ============================================
    BÍBLIA — LÓGICA COMPLETA E FUNCIONAL
    ============================================ */
-
 const BIBLE_VERSIONS = {
   nvi: {
     label: 'Nova Versão Internacional (NVI)',
@@ -1639,7 +1549,6 @@ const BIBLE_VERSIONS = {
 
 let selectedBibleVersion = 'nvi';
 
-/* Tenta baixar de múltiplas fontes */
 async function fetchBibleData(versionKey) {
   const version = BIBLE_VERSIONS[versionKey];
   if (!version) throw new Error('Versão inválida');
@@ -1659,7 +1568,6 @@ async function fetchBibleData(versionKey) {
   throw lastError || new Error('Nenhuma fonte acessível');
 }
 
-/* Converte o array bruto para { Livro: { "1": ["v1","v2",...], ... } } */
 function convertBibleJson(raw) {
   const data = {};
   raw.forEach((book, idx) => {
@@ -1672,43 +1580,33 @@ function convertBibleJson(raw) {
   return data;
 }
 
-/* Instala a Bíblia no IndexedDB */
 async function installBible() {
   const btn = $('bibleInstallBtn');
   const progress = $('bibleProgress');
   const fill = $('bibleProgressFill');
   if (!btn) return;
-
   btn.disabled = true;
   const originalHTML = btn.innerHTML;
   btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="animation:spin 1s linear infinite;"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg> Baixando...';
-
   if (progress) { progress.style.display = 'block'; fill.style.width = '20%'; }
-
   try {
     const raw = await fetchBibleData(selectedBibleVersion);
     if (fill) fill.style.width = '70%';
-
     const converted = convertBibleJson(raw);
     await idbPut('meta', 'bibleData', converted);
-
     const label = BIBLE_VERSIONS[selectedBibleVersion].label;
     try {
       localStorage.setItem(LS_KEYS.bibleVersion, label);
       localStorage.setItem(LS_KEYS.bibleVersionKey, selectedBibleVersion);
     } catch {}
-
     state.bibleData = converted;
     state.bibleVersionKey = selectedBibleVersion;
     state.bibleInited = false;
-
     if (fill) fill.style.width = '100%';
     setTimeout(() => { if (progress) progress.style.display = 'none'; }, 600);
-
     $('bibleVersionLabel').textContent = label;
     $('bibleInstallView').classList.add('hidden');
     $('bibleReadView').classList.remove('hidden');
-
     initBibleReader();
     toast('Bíblia instalada! 66 livros disponíveis offline.', 'success');
   } catch (err) {
@@ -1720,53 +1618,42 @@ async function installBible() {
   }
 }
 
-/* Carrega a Bíblia do IndexedDB ao iniciar */
 async function loadBibleFromStorage() {
   try {
     const data = await idbGet('meta', 'bibleData');
     if (!data || !Object.keys(data).length) return;
-
     state.bibleData = data;
     const key = localStorage.getItem(LS_KEYS.bibleVersionKey) || 'nvi';
     state.bibleVersionKey = key;
     const label = (BIBLE_VERSIONS[key] && BIBLE_VERSIONS[key].label) || 'Bíblia Sagrada';
-
     $('bibleVersionLabel').textContent = label;
     $('bibleInstallView').classList.add('hidden');
     $('bibleReadView').classList.remove('hidden');
-
     initBibleReader();
   } catch (e) {
     console.warn('[Bíblia] Erro ao carregar do armazenamento:', e);
   }
 }
 
-/* Remove a Bíblia do IndexedDB */
 async function removeBible() {
   if (!confirm('Remover a Bíblia baixada? Você poderá instalá-la novamente depois.')) return;
   try {
-    stopBibleSpeech();
     await idbDel('meta', 'bibleData');
     localStorage.removeItem(LS_KEYS.bibleVersion);
     localStorage.removeItem(LS_KEYS.bibleVersionKey);
-
     state.bibleData = null;
     state.bibleInited = false;
     state.bibleVersionKey = null;
-
     $('bibleBookSelect').innerHTML = '';
     $('bibleChapterSelect').innerHTML = '';
     $('bibleText').innerHTML = '<div class="empty"><div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div><p>Selecione um livro e capítulo</p><span>Use os menus acima para começar a leitura.</span></div>';
-
     $('bibleReadView').classList.add('hidden');
     $('bibleInstallView').classList.remove('hidden');
-
     const btn = $('bibleInstallBtn');
     if (btn) {
       btn.disabled = false;
       btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 5 17 10"/><line x1="12" y1="5" x2="12" y2="17"/></svg> Baixar e Instalar';
     }
-
     toast('Bíblia removida.', 'success');
   } catch (e) {
     console.error(e);
@@ -1774,7 +1661,6 @@ async function removeBible() {
   }
 }
 
-/* Exporta a Bíblia como .json */
 async function downloadBibleJson() {
   let data = state.bibleData;
   if (!data) {
@@ -1804,20 +1690,6 @@ async function downloadBibleJson() {
   }
 }
 
-/* Para o áudio da Bíblia */
-function stopBibleSpeech() {
-  if (currentUtterance) {
-    if (window.speechSynthesis) window.speechSynthesis.cancel();
-    currentUtterance = null;
-  }
-  const btn = $('bibleAudioBtn');
-  if (btn) {
-    btn.classList.remove('playing');
-    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><polygon points="6 4 20 12 6 20"/></svg> Ouvir';
-  }
-}
-
-/* Inicializa o leitor (preenche selects e renderiza) */
 function initBibleReader() {
   if (state.bibleInited || !state.bibleData) return;
   state.bibleInited = true;
@@ -1825,13 +1697,10 @@ function initBibleReader() {
   const bookSel = $('bibleBookSelect');
   const chapSel = $('bibleChapterSelect');
   const textDiv = $('bibleText');
-  const audioBtn = $('bibleAudioBtn');
-  const speedSel = $('bibleSpeedSelect');
   const prevBtn = $('biblePrevBtn');
   const nextBtn = $('bibleNextBtn');
 
   if (!bookSel || !chapSel) return;
-
   bookSel.innerHTML = '';
   chapSel.innerHTML = '';
 
@@ -1862,16 +1731,13 @@ function initBibleReader() {
   }
 
   function renderChapter() {
-    stopBibleSpeech();
     const book = bookSel.value;
     const chap = parseInt(chapSel.value);
     const verses = (state.bibleData[book] && state.bibleData[book][chap]) || null;
-
     if (!verses || !verses.length) {
       textDiv.innerHTML = '<div class="empty"><p>Capítulo vazio.</p></div>';
       return;
     }
-
     textDiv.innerHTML = '';
     verses.forEach((t, i) => {
       const span = document.createElement('span');
@@ -1926,46 +1792,15 @@ function initBibleReader() {
   if (prevBtn) prevBtn.onclick = goPrev;
   if (nextBtn) nextBtn.onclick = goNext;
 
-  if (audioBtn) {
-    audioBtn.onclick = () => {
-      const book = bookSel.value;
-      const chap = parseInt(chapSel.value);
-      const verses = (state.bibleData[book] && state.bibleData[book][chap]) || [];
-      if (!verses.length) return;
-
-      if (currentUtterance && window.speechSynthesis.speaking) {
-        stopBibleSpeech();
-        return;
-      }
-
-      stopBibleSpeech();
-      const text = verses.join('. ');
-      currentUtterance = new SpeechSynthesisUtterance(text);
-      currentUtterance.lang = 'pt-BR';
-      currentUtterance.rate = parseFloat(speedSel.value) || 1;
-      currentUtterance.onend = () => stopBibleSpeech();
-      currentUtterance.onerror = () => stopBibleSpeech();
-      audioBtn.classList.add('playing');
-      audioBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg> Parar';
-      window.speechSynthesis.speak(currentUtterance);
-    };
-  }
-
   updateChapters();
 }
 
-/* ============================================
-   ESTATÍSTICAS
-   ============================================ */
 function updateStats() {
   const s = $('statSongs'); if (s) s.textContent = state.songs.length;
   const f = $('statFavs'); if (f) f.textContent = state.favorites.length;
   const y = $('statYt'); if (y) y.textContent = state.ytVideos.length;
 }
 
-/* ============================================
-   FAVORITOS E EXCLUSÃO
-   ============================================ */
 function toggleFavorite(id) {
   const idx = state.favorites.indexOf(id);
   if (idx === -1) state.favorites.push(id);
@@ -1984,7 +1819,6 @@ function deleteSong(id) {
   idbDel('blobs', id).catch(() => {});
   saveJSON(LS_KEYS.songs, state.songs);
   saveJSON(LS_KEYS.favorites, state.favorites);
-
   if (wasPlaying) {
     audio.pause();
     audio.removeAttribute('src');
@@ -2002,26 +1836,21 @@ function deleteSong(id) {
   toast('Música removida.', 'success');
 }
 
-/* ============================================
-   PERFIL
-   ============================================ */
 function loadProfile() {
-  const p = loadJSON(LS_KEYS.profile, { name: '', email: '' });
-  $('profileName').value = p.name || '';
-  $('profileEmail').value = p.email || '';
+  const p = loadJSON(LS_KEYS.profile, { name: '' });
+  const nameInput = $('profileName');
+  if (nameInput) nameInput.value = p.name || '';
   updateSideProfile(p);
 }
 function updateSideProfile(p) {
   const name = (p.name || '').trim() || 'Visitante';
-  const email = (p.email || '').trim() || 'Sem perfil';
-  $('sideName').textContent = name;
-  $('sideEmail').textContent = email;
-  $('sideAvatar').textContent = name.charAt(0).toUpperCase();
+  const initial = name.charAt(0).toUpperCase();
+  const sideName = $('sideName'); if (sideName) sideName.textContent = name;
+  const sideAvatar = $('sideAvatar'); if (sideAvatar) sideAvatar.textContent = initial;
+  const topName = $('topbarUserName'); if (topName) topName.textContent = name;
+  const topAvatar = $('topbarUserAvatar'); if (topAvatar) topAvatar.textContent = initial;
 }
 
-/* ============================================
-   EVENTOS GLOBAIS
-   ============================================ */
 document.querySelectorAll('[data-nav]').forEach(b => {
   b.addEventListener('click', () => showPage(b.dataset.nav));
 });
@@ -2078,8 +1907,7 @@ $('playAllFavsBtn').addEventListener('click', () => {
 
 $('saveProfileBtn').addEventListener('click', () => {
   const name = $('profileName').value.trim();
-  const email = $('profileEmail').value.trim();
-  const p = { name, email };
+  const p = { name };
   saveJSON(LS_KEYS.profile, p);
   updateSideProfile(p);
   toast('Perfil salvo.', 'success');
@@ -2128,12 +1956,10 @@ document.querySelectorAll('.yt-filter-chip').forEach(c => {
   });
 });
 
-/* Bíblia — eventos */
 $('bibleInstallBtn').addEventListener('click', installBible);
 $('bibleDownloadBtn').addEventListener('click', downloadBibleJson);
 $('bibleRemoveBtn').addEventListener('click', removeBible);
 
-/* Seletor de versão (cards) */
 document.querySelectorAll('.bible-version-option').forEach(opt => {
   opt.addEventListener('click', () => {
     document.querySelectorAll('.bible-version-option').forEach(o => o.classList.remove('selected'));
@@ -2142,9 +1968,6 @@ document.querySelectorAll('.bible-version-option').forEach(opt => {
   });
 });
 
-/* ============================================
-   INICIALIZAÇÃO
-   ============================================ */
 loadProfile();
 updateStats();
 renderAll();
